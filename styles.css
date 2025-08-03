@@ -1,0 +1,1489 @@
+/* リセットCSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* カラー変数 */
+:root {
+    --color-white: #FFFFFF;
+    --color-pink-light: #FDF2F8;
+    --color-pink: #F472B6;
+    --color-pink-dark: #E91E63;
+    --color-beige: #F5F5DC;
+    --color-beige-light: #FAF9F6;
+    --color-green-light: #E8F5E8;
+    --color-green: #4CAF50;
+    --color-green-dark: #388E3C;
+    --color-gray-light: #F8F9FA;
+    --color-gray: #6C757D;
+    --color-gray-dark: #495057;
+    --color-text: #2C3E50;
+    --color-shadow: rgba(0, 0, 0, 0.1);
+    --color-shadow-light: rgba(0, 0, 0, 0.05);
+}
+
+/* 基本スタイル */
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* スマートフォンでのタッチ最適化 */
+* {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* テキスト選択を許可する要素 */
+input, textarea, select, .faq-question span {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+/* 低パフォーマンスデバイス用 */
+.low-performance * {
+    animation: none !important;
+    transition: none !important;
+}
+
+.low-performance .floating-elements {
+    display: none !important;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 見出し */
+h1, h2, h3, h4 {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* ボタン */
+.cta-button {
+    padding: 16px 32px;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    box-shadow: 0 4px 15px var(--color-shadow);
+    font-family: 'Quicksand', sans-serif;
+}
+
+.cta-button.primary {
+    background: linear-gradient(135deg, var(--color-pink), var(--color-pink-dark));
+    color: var(--color-white);
+}
+
+.cta-button.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(244, 114, 182, 0.3);
+}
+
+.cta-button.secondary {
+    background: linear-gradient(135deg, var(--color-green), var(--color-green-dark));
+    color: var(--color-white);
+}
+
+.cta-button.secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+}
+
+/* ファーストビュー */
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--color-pink-light) 0%, var(--color-beige-light) 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    transition: background 0.3s ease;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+}
+
+.floating-elements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.floating-element {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite;
+}
+
+.flower-1 {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.flower-2 {
+    top: 60%;
+    right: 15%;
+    animation-delay: 2s;
+}
+
+.flower-3 {
+    bottom: 30%;
+    left: 20%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-title {
+    margin-bottom: 30px;
+}
+
+.hero-title .main-copy {
+    display: block;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.hero-title .sub-copy {
+    display: block;
+    font-size: 1.8rem;
+    color: var(--color-pink-dark);
+    font-weight: 500;
+}
+
+.hero-description {
+    font-size: 1.2rem;
+    color: var(--color-gray);
+    margin-bottom: 40px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.image-container {
+    position: relative;
+    width: 400px;
+    height: 500px;
+}
+
+.main-image {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--color-pink-light), var(--color-beige));
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 40px var(--color-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.image-placeholder::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 20%;
+    right: 20%;
+    bottom: 20%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+    border-radius: 20px;
+}
+
+.image-placeholder i {
+    font-size: 4rem;
+    color: var(--color-pink);
+    margin-bottom: 20px;
+    z-index: 2;
+    position: relative;
+}
+
+.image-placeholder p {
+    color: var(--color-text);
+    font-size: 1.1rem;
+    text-align: center;
+    z-index: 2;
+    position: relative;
+}
+
+.image-decoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+}
+
+.decoration-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-pink-light), var(--color-beige));
+    opacity: 0.6;
+}
+
+.circle-1 {
+    width: 100px;
+    height: 100px;
+    top: -20px;
+    right: -20px;
+}
+
+.circle-2 {
+    width: 60px;
+    height: 60px;
+    bottom: -10px;
+    left: -10px;
+}
+
+/* セクション共通 */
+section {
+    padding: 100px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--color-text);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.title-icon {
+    font-size: 2rem;
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-gray);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* 特徴・魅力パート */
+.features {
+    background-color: var(--color-white);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+.feature-card {
+    background: var(--color-white);
+    padding: 40px 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px var(--color-shadow-light);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, var(--color-pink), var(--color-green));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px var(--color-shadow);
+    border-color: var(--color-pink-light);
+}
+
+.feature-card:hover::before {
+    transform: scaleX(1);
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--color-pink-light), var(--color-green-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    font-size: 2rem;
+    color: var(--color-pink-dark);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.1);
+    background: linear-gradient(135deg, var(--color-pink), var(--color-green));
+    color: var(--color-white);
+}
+
+.feature-card h3 {
+    font-size: 1.4rem;
+    color: var(--color-text);
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: var(--color-gray);
+    line-height: 1.7;
+}
+
+/* ギャラリー */
+.gallery-section {
+    margin-top: 80px;
+}
+
+.gallery-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px var(--color-shadow-light);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+}
+
+.gallery-image {
+    height: 200px;
+    background: linear-gradient(135deg, var(--color-pink-light), var(--color-beige));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-pink-dark);
+}
+
+.gallery-image i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.gallery-image p {
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+/* 申込・問い合わせパート */
+.contact {
+    background: linear-gradient(135deg, var(--color-beige-light) 0%, var(--color-green-light) 100%);
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 80px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-description {
+    font-size: 1.2rem;
+    color: var(--color-gray);
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.contact-method {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: var(--color-white);
+    border-radius: 20px;
+    box-shadow: 0 5px 20px var(--color-shadow-light);
+    transition: transform 0.3s ease;
+}
+
+.contact-method:hover {
+    transform: translateX(10px);
+}
+
+.method-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--color-white);
+    flex-shrink: 0;
+}
+
+.contact-method:nth-child(1) .method-icon {
+    background: linear-gradient(135deg, #00C300, #00E676);
+}
+
+.contact-method:nth-child(2) .method-icon {
+    background: linear-gradient(135deg, #E4405F, #F77737);
+}
+
+.contact-method:nth-child(3) .method-icon {
+    background: linear-gradient(135deg, var(--color-pink), var(--color-pink-dark));
+}
+
+.method-info {
+    flex: 1;
+}
+
+.method-info h4 {
+    color: var(--color-text);
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.method-info p {
+    color: var(--color-gray);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.contact-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-white);
+}
+
+.contact-button.line {
+    background: linear-gradient(135deg, #00C300, #00E676);
+}
+
+.contact-button.instagram {
+    background: linear-gradient(135deg, #E4405F, #F77737);
+}
+
+.contact-button.email {
+    background: linear-gradient(135deg, var(--color-pink), var(--color-pink-dark));
+}
+
+.contact-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px var(--color-shadow);
+}
+
+/* フォーム */
+.contact-form {
+    display: flex;
+    align-items: center;
+}
+
+.form-container {
+    background: var(--color-white);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px var(--color-shadow);
+    width: 100%;
+}
+
+.form-container h3 {
+    text-align: center;
+    font-size: 1.8rem;
+    color: var(--color-text);
+    margin-bottom: 30px;
+}
+
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 500;
+    color: var(--color-text);
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+    padding: 15px 20px;
+    border: 2px solid var(--color-gray-light);
+    border-radius: 15px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: var(--color-white);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--color-pink);
+    box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.1);
+}
+
+.submit-button {
+    padding: 18px 30px;
+    background: linear-gradient(135deg, var(--color-pink), var(--color-pink-dark));
+    color: var(--color-white);
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(244, 114, 182, 0.3);
+}
+
+/* FAQ */
+.faq-section {
+    background: var(--color-white);
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 10px 30px var(--color-shadow-light);
+}
+
+.faq-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.faq-item {
+    background: var(--color-gray-light);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+    box-shadow: 0 5px 15px var(--color-shadow-light);
+}
+
+.faq-question {
+    padding: 25px 30px;
+    background: var(--color-white);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease;
+    border-bottom: 1px solid var(--color-gray-light);
+}
+
+.faq-question:hover {
+    background: var(--color-pink-light);
+}
+
+.faq-question span {
+    font-weight: 500;
+    color: var(--color-text);
+    font-size: 1.1rem;
+}
+
+.faq-question i {
+    color: var(--color-pink);
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-question i {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    padding: 0 30px;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: var(--color-white);
+}
+
+.faq-item.active .faq-answer {
+    padding: 25px 30px;
+    max-height: 200px;
+}
+
+.faq-answer p {
+    color: var(--color-gray);
+    line-height: 1.7;
+}
+
+/* フッター */
+.footer {
+    background: var(--color-text);
+    color: var(--color-white);
+    padding: 60px 0 30px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-info h3 {
+    color: var(--color-pink);
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.footer-info p {
+    margin-bottom: 10px;
+    color: #ccc;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 20px;
+    justify-content: flex-end;
+}
+
+.social-link {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--color-pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-white);
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(244, 114, 182, 0.3);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid #444;
+    color: #999;
+}
+
+/* レスポンシブデザイン */
+
+/* タブレット対応 */
+@media (max-width: 1024px) {
+    .hero-content {
+        padding: 0 30px;
+    }
+    
+    .hero-title .main-copy {
+        font-size: 3rem;
+    }
+    
+    .hero-title .sub-copy {
+        font-size: 1.6rem;
+    }
+    
+    .image-container {
+        width: 350px;
+        height: 450px;
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* タブレット・スマホ共通 */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    section {
+        padding: 60px 0;
+    }
+    
+    .hero {
+        min-height: 100vh;
+        padding: 20px 0;
+    }
+    
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 15px;
+        gap: 30px;
+    }
+
+    .hero-title .main-copy {
+        font-size: 2.2rem;
+        line-height: 1.3;
+    }
+
+    .hero-title .sub-copy {
+        font-size: 1.3rem;
+    }
+    
+    .hero-description {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    
+    .cta-button {
+        width: 100%;
+        padding: 16px 20px;
+        font-size: 16px;
+        justify-content: center;
+    }
+
+    .image-container {
+        width: 280px;
+        height: 350px;
+    }
+    
+    .floating-elements {
+        display: none;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .title-icon {
+        font-size: 1.5rem;
+    }
+    
+    .section-subtitle {
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-bottom: 50px;
+    }
+    
+    .feature-card {
+        padding: 25px 20px;
+    }
+    
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+    
+    .feature-card h3 {
+        font-size: 1.2rem;
+    }
+    
+    .feature-card p {
+        font-size: 0.9rem;
+    }
+
+    .gallery-section {
+        margin-top: 50px;
+    }
+    
+    .gallery-title {
+        font-size: 1.6rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .gallery-image {
+        height: 180px;
+    }
+    
+    .gallery-image i {
+        font-size: 2.5rem;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-bottom: 50px;
+    }
+    
+    .contact-description {
+        font-size: 1rem;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .contact-methods {
+        gap: 20px;
+    }
+    
+    .contact-method {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .method-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+    
+    .method-info h4 {
+        font-size: 1rem;
+    }
+    
+    .method-info p {
+        font-size: 0.85rem;
+    }
+    
+    .contact-button {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 14px;
+        justify-content: center;
+    }
+
+    .form-container {
+        padding: 25px 20px;
+    }
+    
+    .form-container h3 {
+        font-size: 1.5rem;
+        margin-bottom: 25px;
+    }
+    
+    .signup-form {
+        gap: 20px;
+    }
+    
+    .form-group input,
+    .form-group select {
+        padding: 12px 16px;
+        font-size: 16px; /* iOSでズームを防ぐ */
+    }
+    
+    .submit-button {
+        padding: 16px 20px;
+        font-size: 16px;
+        width: 100%;
+    }
+
+    .faq-section {
+        padding: 25px 20px;
+    }
+    
+    .faq-title {
+        font-size: 1.6rem;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+    
+    .faq-list {
+        gap: 15px;
+    }
+    
+    .faq-question {
+        padding: 20px 15px;
+    }
+    
+    .faq-question span {
+        font-size: 1rem;
+    }
+    
+    .faq-answer {
+        padding: 0 15px;
+    }
+    
+    .faq-item.active .faq-answer {
+        padding: 20px 15px;
+    }
+
+    .footer {
+        padding: 40px 0 20px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+        margin-bottom: 20px;
+    }
+    
+    .footer-info h3 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+    
+    .footer-info p {
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+        justify-content: center;
+    }
+    
+    .footer-social {
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .social-link {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+    
+    .footer-bottom {
+        padding-top: 20px;
+        font-size: 0.8rem;
+    }
+}
+
+/* スマートフォン対応 */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    .hero-content {
+        padding: 15px 10px;
+        gap: 25px;
+    }
+    
+    .hero-title .main-copy {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+
+    .hero-title .sub-copy {
+        font-size: 1.1rem;
+    }
+    
+    .hero-description {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+    
+    .hero-buttons {
+        max-width: 280px;
+        gap: 12px;
+    }
+    
+    .cta-button {
+        padding: 14px 16px;
+        font-size: 15px;
+    }
+
+    .image-container {
+        width: 240px;
+        height: 300px;
+    }
+    
+    .image-placeholder {
+        border-radius: 20px;
+    }
+    
+    .image-placeholder i {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+    
+    .image-placeholder p {
+        font-size: 0.9rem;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+    }
+    
+    .title-icon {
+        font-size: 1.3rem;
+    }
+    
+    .section-subtitle {
+        font-size: 0.9rem;
+        padding: 0 5px;
+    }
+
+    .feature-card {
+        padding: 20px 15px;
+        border-radius: 20px;
+    }
+    
+    .feature-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+    
+    .feature-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+    }
+    
+    .feature-card p {
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+    .gallery-title {
+        font-size: 1.4rem;
+        margin-bottom: 25px;
+    }
+    
+    .gallery-image {
+        height: 150px;
+    }
+    
+    .gallery-image i {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+    
+    .gallery-image p {
+        font-size: 0.9rem;
+    }
+
+    .contact-description {
+        font-size: 0.9rem;
+        margin-bottom: 25px;
+    }
+    
+    .contact-method {
+        padding: 15px;
+        border-radius: 15px;
+    }
+    
+    .method-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+    
+    .method-info h4 {
+        font-size: 0.95rem;
+    }
+    
+    .method-info p {
+        font-size: 0.8rem;
+        margin-bottom: 12px;
+    }
+    
+    .contact-button {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .form-container {
+        padding: 20px 15px;
+        border-radius: 20px;
+    }
+    
+    .form-container h3 {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+    }
+    
+    .signup-form {
+        gap: 18px;
+    }
+    
+    .form-group label {
+        font-size: 0.85rem;
+    }
+    
+    .form-group input,
+    .form-group select {
+        padding: 10px 14px;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+    
+    .submit-button {
+        padding: 14px 16px;
+        font-size: 15px;
+        border-radius: 20px;
+    }
+
+    .faq-section {
+        padding: 20px 15px;
+        border-radius: 20px;
+    }
+    
+    .faq-title {
+        font-size: 1.4rem;
+        margin-bottom: 25px;
+    }
+    
+    .faq-question {
+        padding: 18px 12px;
+        border-radius: 12px;
+    }
+    
+    .faq-question span {
+        font-size: 0.95rem;
+    }
+    
+    .faq-answer {
+        padding: 0 12px;
+    }
+    
+    .faq-item.active .faq-answer {
+        padding: 18px 12px;
+    }
+    
+    .faq-answer p {
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+    .footer {
+        padding: 30px 0 15px;
+    }
+    
+    .footer-info h3 {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+    }
+    
+    .footer-info p {
+        font-size: 0.8rem;
+        margin-bottom: 6px;
+    }
+    
+    .social-link {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .footer-bottom {
+        padding-top: 15px;
+        font-size: 0.75rem;
+    }
+}
+
+/* 超小型スマートフォン対応 */
+@media (max-width: 360px) {
+    .hero-title .main-copy {
+        font-size: 1.6rem;
+    }
+    
+    .hero-title .sub-copy {
+        font-size: 1rem;
+    }
+    
+    .hero-description {
+        font-size: 0.85rem;
+    }
+    
+    .hero-buttons {
+        max-width: 260px;
+    }
+    
+    .cta-button {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+    
+    .image-container {
+        width: 220px;
+        height: 280px;
+    }
+    
+    .section-title {
+        font-size: 1.4rem;
+    }
+    
+    .feature-card {
+        padding: 18px 12px;
+    }
+    
+    .form-container {
+        padding: 18px 12px;
+    }
+    
+    .contact-method {
+        padding: 12px;
+    }
+}
+
+/* 横画面（ランドスケープ）対応 */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        min-height: 100vh;
+        padding: 10px 0;
+    }
+    
+    .hero-content {
+        gap: 20px;
+    }
+    
+    .hero-title .main-copy {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+    }
+    
+    .hero-title .sub-copy {
+        font-size: 1.1rem;
+    }
+    
+    .hero-description {
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+    }
+    
+    .image-container {
+        width: 200px;
+        height: 250px;
+    }
+    
+    section {
+        padding: 40px 0;
+    }
+}
+
+/* タッチデバイス最適化 */
+@media (hover: none) and (pointer: coarse) {
+    .cta-button,
+    .contact-button,
+    .submit-button {
+        min-height: 44px; /* タッチターゲットの最小サイズ */
+    }
+    
+    .faq-question {
+        min-height: 44px;
+    }
+    
+    .form-group input,
+    .form-group select {
+        min-height: 44px;
+    }
+    
+    /* ホバーエフェクトを無効化 */
+    .feature-card:hover,
+    .gallery-item:hover,
+    .contact-method:hover {
+        transform: none;
+    }
+    
+    .cta-button:hover,
+    .contact-button:hover,
+    .submit-button:hover {
+        transform: none;
+    }
+}
+
+/* 高解像度ディスプレイ対応 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .image-placeholder {
+        background-image: linear-gradient(135deg, var(--color-pink-light), var(--color-beige));
+    }
+}
+
+/* ダークモード対応（無効化 - 背景色が黒くなる問題を解決） */
+/*
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-white: #1a1a1a;
+        --color-text: #ffffff;
+        --color-gray: #cccccc;
+        --color-gray-light: #2a2a2a;
+    }
+    
+    .hero {
+        background: linear-gradient(135deg, #2a1a2a 0%, #1a1a2a 100%);
+    }
+    
+    .features {
+        background-color: #1a1a1a;
+    }
+    
+    .contact {
+        background: linear-gradient(135deg, #2a1a2a 0%, #1a2a1a 100%);
+    }
+    
+    .feature-card,
+    .contact-method,
+    .form-container,
+    .faq-section {
+        background: #2a2a2a;
+        color: #ffffff;
+    }
+}
+*/ 
